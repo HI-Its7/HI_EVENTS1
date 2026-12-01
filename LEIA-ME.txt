@@ -1,0 +1,32 @@
+HI EVENTS — PROTÓTIPO 02
+
+TESTAR:
+1. Extrai o ZIP.
+2. Abre index.html no navegador.
+3. Entra no painel do organizador e cria um convite.
+4. Abre o link individual criado para simular a experiência do convidado.
+5. Copia o código do bilhete e testa na área da equipa de acesso.
+
+INCLUÍDO:
+- Interface renovada e responsiva.
+- Painel de organizador.
+- Criação de convites e links individuais.
+- Partilha preparada para WhatsApp.
+- Confirmação de presença.
+- Validação demonstrativa com estados: válido, já utilizado ou inválido.
+- Área da equipa sem apresentação de nomes/contactos.
+
+LIMITAÇÃO CRÍTICA:
+É um protótipo frontend. Os dados ficam no armazenamento local do navegador.
+Não existe sincronização entre dispositivos, autenticação real, QR seguro nem
+validação no servidor. Não utilizar para controlar um evento real.
+
+PRÓXIMA FASE — PRODUÇÃO:
+Ligar a um backend como Supabase, com autenticação e funções no servidor;
+tokens aleatórios fortes guardados como hash; permissões distintas para
+organizador e equipa; check-in atómico para impedir dupla utilização;
+registo de auditoria. A equipa receberá apenas o resultado da validação.
+
+EVENTO DE DEMONSTRAÇÃO:
+HERBERT ILDEFONSO (HI)
+25/12/2026 · 14H00 · AYLAN HOTAL
