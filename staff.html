@@ -1,0 +1,35 @@
+<!doctype html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script><script src="app.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<title>Entrada · HI EVENTS</title></head><body><main>
+<h1>Controlo de entrada</h1>
+<form id="login" class="card" hidden><h2>Entrar</h2><input id="email" type="email" placeholder="Email" required>
+<input id="pass" type="password" placeholder="Palavra-passe" required><button>Entrar</button><small id="err"></small></form>
+<div id="app" hidden>
+  <div id="res" class="res" hidden></div>
+  <div id="reader"></div>
+  <button id="go">Abrir scanner</button>
+  <button class="sec" id="logout">Sair</button>
+</div></main>
+<script>
+const MSG = { VALIDO: '🟢 VÁLIDO', JA_UTILIZADO: '🟠 JÁ UTILIZADO', INVALIDO: '🔴 INVÁLIDO' };
+let busy = false, sc;
+async function check(code) {
+  const { data } = await db.rpc('validate_ticket', { p_code: code.trim() });
+  const r = MSG[data] ? data : 'INVALIDO';
+  $('#res').className = 'res ' + r; $('#res').textContent = MSG[r]; $('#res').hidden = false;
+  navigator.vibrate && navigator.vibrate(r === 'VALIDO' ? 100 : [200, 100, 200]);
+}
+function start() {
+  $('#go').onclick = async () => {
+    sc = sc || new Html5Qrcode('reader');
+    await sc.start({ facingMode: 'environment' }, { fps: 10, qrbox: 240 }, async code => {
+      if (busy) return; busy = true; await check(code); setTimeout(() => busy = false, 2500);
+    });
+    $('#go').hidden = true;
+  };
+}
+gate(start);
+</script></body></html>

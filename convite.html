@@ -1,0 +1,24 @@
+<!doctype html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script><script src="app.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<title>Convite · HI EVENTS</title></head><body><main>
+<div id="box" class="card">A carregar o teu convite…</div></main>
+<script>
+const token = new URLSearchParams(location.search).get('t');
+function show(inv) {
+  if (!inv) return ($('#box').innerHTML = '<h2>Convite não encontrado</h2><small>Confirma o link que recebeste.</small>');
+  const r = inv.rsvp;
+  $('#box').innerHTML = '<h1>' + esc(inv.event) + '</h1><p>Olá, <b>' + esc(inv.guest) + '</b>.</p>' +
+    '<p>' + esc(inv.date) + '<br>' + esc(inv.place) + '</p><p>' + esc(inv.description) + '</p>' +
+    '<div class="stub">' +
+    (r === 'confirmado' ? '<h2 class="confirmado">Presença confirmada</h2><div id="qr"></div><small>Mostra este QR Code à entrada. É pessoal e só funciona uma vez.</small>'
+      : r === 'recusou' ? '<h2 class="recusou">Disseste que não podes ir</h2>' : '<h2>Vais comparecer?</h2>') +
+    (r !== 'confirmado' ? '<button onclick="rsvp(\'confirmado\')">Confirmo a minha presença</button>' : '') +
+    (r !== 'recusou' ? '<button class="sec" onclick="rsvp(\'recusou\')">Não vou poder ir</button>' : '') + '</div>';
+  if (inv.ticket) { const q = qrcode(0, 'M'); q.addData(inv.ticket); q.make(); $('#qr').innerHTML = q.createImgTag(6, 8); }
+}
+async function rsvp(s) { show((await db.rpc('set_rsvp', { p_token: token, p_status: s })).data); }
+(async () => show((await db.rpc('get_invite', { p_token: token })).data))();
+</script></body></html>
